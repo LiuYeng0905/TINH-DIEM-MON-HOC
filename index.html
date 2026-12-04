@@ -35,12 +35,15 @@ input:focus{outline:none;border-color:var(--c1)}
 input.err{border-color:var(--r)}
 input.rt{border-color:var(--r);background:var(--r);color:#fff}
 button{font:inherit;font-size:15px;font-weight:600;width:100%;border:2px solid var(--bd);background:none;color:var(--tx);border-radius:12px;padding:9px;margin-top:2px}
+.author-credit{text-align:center;color:var(--mut);font-size:12px;line-height:1.6;margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--bd)}
+.author-credit strong{font-size:13px;color:var(--tx)}
 </style>
 </head>
 <body>
 <div class="st" id="st"><b>–</b><span>Nhập điểm để xem kết quả</span></div>
 <div id="f"></div>
 <button id="rs">Xóa hết</button>
+<footer class="author-credit">Developed by<br><strong>Hoho</strong><br>© 2026 – Tính điểm môn học</footer>
 <script>
 var groups=[["s1","ĐIỂM<br>HỆ SỐ 1",[["e1","Lần 1"],["e2","Lần 2"]]],["s2","ĐIỂM<br>HỆ SỐ 2",[["g1","Lần 1"],["g2","Lần 2"],["g3","Lần 3"]]],["s3","ĐIỂM<br>THI",[["k","Lý thuyết"],["l","Thực hành"]]]];
 var KEY="tdmh-v3",V={},I={};
