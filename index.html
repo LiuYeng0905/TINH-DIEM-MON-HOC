@@ -35,15 +35,24 @@ input:focus{outline:none;border-color:var(--c1)}
 input.err{border-color:var(--r)}
 input.rt{border-color:var(--r);background:var(--r);color:#fff}
 button{font:inherit;font-size:15px;font-weight:600;width:100%;border:2px solid var(--bd);background:none;color:var(--tx);border-radius:12px;padding:9px;margin-top:2px}
-.author-credit{text-align:center;color:var(--mut);font-size:12px;line-height:1.6;margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--bd)}
-.author-credit strong{font-size:13px;color:var(--tx)}
+.hoho-credit{margin:12px auto 0;text-align:center;color:var(--mut)}.hoho-credit svg{display:block;width:180px;max-width:100%;height:auto;margin:auto}
 </style>
 </head>
 <body>
 <div class="st" id="st"><b>–</b><span>Nhập điểm để xem kết quả</span></div>
 <div id="f"></div>
 <button id="rs">Xóa hết</button>
-<footer class="author-credit">Developed by<br><strong>Hoho</strong><br>© 2026 – Tính điểm môn học</footer>
+<footer class="hoho-credit" aria-label="Developed by Hoho, 2026">
+<svg viewBox="0 0 360 170" role="img" aria-label="Hoho – khủng long hồng" xmlns="http://www.w3.org/2000/svg">
+<text x="180" y="24" text-anchor="middle" font-size="12" letter-spacing="3" fill="currentColor">DEVELOPED BY</text>
+<g fill="#c96b94" stroke="#c96b94" stroke-linejoin="round" stroke-width="3"><path d="M51 45 L58 32 L65 47 L76 36 L80 54"/></g>
+<path d="M64 40 C39 35 25 47 25 63 C10 63 10 86 29 89 L55 89 L59 109 L85 109 L85 63 Q84 42 64 40Z" fill="#e58aaf"/>
+<ellipse cx="39" cy="77" rx="8" ry="5" fill="#f8b8d0"/><circle cx="49" cy="59" r="3.8" fill="#533340"/><circle cx="48" cy="58" r="1.2" fill="#fff"/><circle cx="23" cy="72" r="1.8" fill="#ad5379"/><path d="M22 81 Q29 86 36 80" stroke="#ad5379" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<g stroke="#e58aaf" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M88 55 L88 105 M121 55 L121 105 M88 80 L121 80"/><ellipse cx="156" cy="89" rx="17" ry="17"/><path d="M191 55 L191 106 M191 87 C191 64 220 64 220 87 L220 106"/><ellipse cx="254" cy="89" rx="17" ry="17"/></g>
+<path d="M263 99 C290 110 318 87 327 60 C334 96 302 129 264 111 Z" fill="#e58aaf"/>
+<g fill="#c96b94" stroke="#c96b94" stroke-width="3" stroke-linejoin="round"><path d="M280 103 L284 91 L293 100 Z"/><path d="M299 93 L298 81 L308 85 Z"/><path d="M316 77 L312 66 L322 69 Z"/></g>
+<text x="180" y="145" text-anchor="middle" font-size="14" fill="currentColor">© 2026</text>
+</svg></footer>
 <script>
 var groups=[["s1","ĐIỂM<br>HỆ SỐ 1",[["e1","Lần 1"],["e2","Lần 2"]]],["s2","ĐIỂM<br>HỆ SỐ 2",[["g1","Lần 1"],["g2","Lần 2"],["g3","Lần 3"]]],["s3","ĐIỂM<br>THI",[["k","Lý thuyết"],["l","Thực hành"]]]];
 var KEY="tdmh-v3",V={},I={};
