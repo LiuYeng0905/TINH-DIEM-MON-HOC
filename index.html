@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Tính điểm môn học</title>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--tx:#14202e;--mut:#5b6777;--bd:#c9d2de;--in:#fff;--g:#1a9e55;--r:#d32f2f;--n:#5b6777;--c1:#1d5fd1;--c2:#7b3fc4;--c3:#e07a00}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1016;--card:#171d27;--tx:#f0f4f9;--mut:#a3afbf;--bd:#34404f;--in:#0f141b;--g:#1f9d57;--r:#d9423b;--n:#3a4452;--c1:#3f78d8;--c2:#8a5cd0;--c3:#d68a20}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:10px;max-width:480px;margin:0 auto;-webkit-text-size-adjust:100%}
+.st{border-radius:16px;padding:12px 10px;text-align:center;background:var(--n);color:#fff;margin-bottom:10px}
+.st b{display:block;font-size:22px;line-height:1.2;font-weight:800}
+.st span{display:block;font-size:14px;margin-top:3px;font-weight:600;opacity:.95}
+.st.ok{background:var(--g)}.st.bad{background:var(--r)}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;border-radius:12px;padding:6px 2px;background:rgba(255,255,255,.22);color:#fff;text-align:center}
+.chip.bad{background:#fff;color:var(--r)}
+.chip.sp{background:none;visibility:hidden}
+.chip.tb{background:#ffd54a;color:#1b2430}
+.chip small{display:block;font-size:12px;font-weight:800;letter-spacing:.02em}
+.chip em{display:block;font-style:normal;font-size:32px;font-weight:800;line-height:1.1}
+.chip strong{display:block;font-size:13px;font-weight:800}
+.chip strong:empty{display:none}
+.rw{display:flex;background:var(--card);border-radius:12px;margin-bottom:8px;overflow:hidden;border:1px solid var(--bd)}
+.rw h2{flex:none;width:72px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:12px;font-weight:800;line-height:1.25;padding:4px}
+.s1 h2{background:var(--c1)}.s2 h2{background:var(--c2)}.s3 h2{background:var(--c3)}
+.in{flex:1;display:flex;gap:6px;padding:6px 8px 8px}
+.in div{flex:1;min-width:0}
+.in label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:2px;text-align:center}
+input[type=text]{font:inherit;font-size:22px;font-weight:700;color:var(--tx);background:var(--in);border:2px solid var(--bd);border-radius:10px;padding:7px 2px;width:100%;min-width:0;text-align:center;-webkit-appearance:none;appearance:none}
+input:focus{outline:none;border-color:var(--c1)}
+input.err{border-color:var(--r)}
+input.rt{border-color:var(--r);background:var(--r);color:#fff}
+button{font:inherit;font-size:15px;font-weight:600;width:100%;border:2px solid var(--bd);background:none;color:var(--tx);border-radius:12px;padding:9px;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="st" id="st"><b>–</b><span>Nhập điểm để xem kết quả</span></div>
+<div id="f"></div>
+<button id="rs">Xóa hết</button>
+<script>
+var groups=[["s1","ĐIỂM<br>HỆ SỐ 1",[["e1","Lần 1"],["e2","Lần 2"]]],["s2","ĐIỂM<br>HỆ SỐ 2",[["g1","Lần 1"],["g2","Lần 2"],["g3","Lần 3"]]],["s3","ĐIỂM<br>THI",[["k","Lý thuyết"],["l","Thực hành"]]]];
+var KEY="tdmh-v3",V={},I={};
+try{var r=JSON.parse(localStorage.getItem(KEY)||"{}");V=r.v||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:V}))}catch(e){}}
+function num(s){s=String(s==null?"":s).trim().replace(",",".");if(!s)return null;var x=parseFloat(s);return isNaN(x)?null:x}
+function r1(x){return Math.round((x+1e-9)*10)/10}
+function fmt(x){return x.toFixed(1)}
+function sum(a){return a.reduce(function(s,x){return s+x},0)}
+function mk(t,a){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function chk(i){var x=num(i.value);i.classList.toggle("err",x!=null&&(x<0||x>10))}
+var f=document.getElementById("f");
+groups.forEach(function(g){
+  var sec=mk("div",{class:"rw "+g[0]}),h=mk("h2"),row=mk("div",{class:"in"});
+  h.innerHTML=g[1];
+  g[2].forEach(function(p){
+    var w=mk("div"),lb=mk("label");lb.textContent=p[1];
+    var inp=mk("input",{type:"text",inputmode:"decimal",autocomplete:"off","aria-label":p[1]});
+    inp.value=V[p[0]]||"";I[p[0]]=inp;chk(inp);
+    inp.oninput=function(){V[p[0]]=inp.value;chk(inp);save();upd()};
+    w.append(lb,inp);row.append(w)});
+  sec.append(h,row);f.append(sec)});
+function upd(){
+  var E=[num(V.e1),num(V.e2)].filter(function(x){return x!=null}),G=[num(V.g1),num(V.g2),num(V.g3)].filter(function(x){return x!=null});
+  var den=E.length+2*G.length,J=den?r1((sum(E)+2*sum(G))/den):null;
+  var K=num(V.k),L=num(V.l),T=[K,L].filter(function(x){return x!=null}),M=T.length?r1(sum(T)/T.length):null;
+  var D=(J!=null&&M!=null)?r1((J*2+M*3)/5):null;
+  var t="–",s="Nhập điểm để xem kết quả",c="";
+  var both=K!=null&&L!=null,pk=false,pl=false;
+  function ttl(){return pk&&pl?"THI LẠI CẢ LÝ THUYẾT VÀ THỰC HÀNH":pk?"THI LẠI LÝ THUYẾT":pl?"THI LẠI THỰC HÀNH":"THI LẠI"}
+  if(M!=null&&M<3){
+    c="bad";
+    if(both){pk=K<3;pl=L<3}else{pk=K!=null;pl=L!=null}
+    t=both?ttl():"THI LẠI";
+    s="Điểm thi TB "+fmt(M)+" (dưới 3)";
+  } else if(D!=null){
+    if(D<5){c="bad";if(both){pk=K<5;pl=L<5}t=ttl();s=both?"Phần nào dưới 5 thì thi lại":"Điểm TB môn dưới 5"}
+    else{t="ĐẠT";c="ok";s="Không phải thi lại"}
+  } else if(J!=null||M!=null){t="Chưa đủ điểm";s="Cần cả điểm hệ số và điểm thi"}
+  var el=document.getElementById("st");el.className="st "+c;el.innerHTML="<b></b><span></span><div class=\"chips\"></div>";
+  el.firstChild.textContent=t;el.children[1].textContent=s;
+  var ch=el.children[2],rt={k:pk,l:pl};
+  var mkit=function(p){if(p[2]==null)return null;var bad=rt[p[0]];return [p[1],p[2],bad,bad?"THI LẠI":(c==="bad"&&(pk||pl)?"KHÔNG THI LẠI":(c==="ok"?"ĐẠT":""))]};
+  var items=[mkit(["k","LÝ THUYẾT",K]),D!=null?["ĐIỂM TB",D,false,""]:null,mkit(["l","THỰC HÀNH",L])];
+  items.forEach(function(it){
+    var d=document.createElement("div");
+    if(!it){d.className="chip sp";ch.append(d);return}
+    d.className="chip"+(it[2]?" bad":"")+(it[0]==="ĐIỂM TB"?" tb":"");d.innerHTML="<small></small><em></em><strong></strong>";
+    d.children[0].textContent=it[0];d.children[1].textContent=fmt(it[1]);d.children[2].textContent=it[3];ch.append(d)});
+  if(!items.some(function(x){return x}))ch.remove();
+  for(var q in rt)I[q].classList.toggle("rt",rt[q]);
+}
+document.getElementById("rs").onclick=function(){V={};for(var k in I){I[k].value="";I[k].classList.remove("err")}save();upd()};
+upd();
+</script>
+</body>
+</html>
