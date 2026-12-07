@@ -68,7 +68,8 @@ function upd(){
   var E=[num(V.e1),num(V.e2)].filter(function(x){return x!=null}),G=[num(V.g1),num(V.g2),num(V.g3)].filter(function(x){return x!=null});
   var den=E.length+2*G.length,J=den?r1((sum(E)+2*sum(G))/den):null;
   var K=num(V.k),L=num(V.l),T=[K,L].filter(function(x){return x!=null}),M=T.length?r1(sum(T)/T.length):null;
-  var D=(J!=null&&M!=null)?r1((J*2+M*3)/5):null;
+  var Mr=T.length?sum(T)/T.length:null;
+  var D=(J!=null&&M!=null)?r1((J*2+Mr*3)/5):null;
   var t="–",s="Nhập điểm để xem kết quả",c="";
   var both=K!=null&&L!=null,pk=false,pl=false;
   function ttl(){return pk&&pl?"THI LẠI CẢ LÝ THUYẾT VÀ THỰC HÀNH":pk?"THI LẠI LÝ THUYẾT":pl?"THI LẠI THỰC HÀNH":"THI LẠI"}
