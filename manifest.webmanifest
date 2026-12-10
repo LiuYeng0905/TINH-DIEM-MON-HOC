@@ -1,0 +1,17 @@
+{
+  "name": "Tính điểm",
+  "short_name": "Tính điểm",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9defa",
+  "theme_color": "#e9defa",
+  "icons": [
+    {
+      "src": "./hoho-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
